@@ -24,4 +24,4 @@ Le code arduino se décompose en 3 parties :
 Le code processing s'appuie sur plusieurs classes écrites pour le proje
 * une classe "capteur" gérant les données affichées par un des capteurs
 * une classe "localization" permettant le gérer le lieu où sont captées les données
-* et une classe "écran" affichant l'ensemble de ces données (inspiré de l'interface "Alone in Mars")
+* et une classe "écran" affichant l'ensemble de ces données (inspiré de l'interface "__Alone in Mars__")

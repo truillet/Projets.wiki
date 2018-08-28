@@ -77,10 +77,11 @@ void loop() {
 Le code complet est disponible ici : __code arduino__
 
 ### processing
-Le code processing s'appuie sur plusieurs classes écrites pour le proje
-* une classe "capteur" gérant les données affichées par un des capteurs
+Le code processing s'appuie sur plusieurs classes objet écrites spécifiquement pour le projet
+* une classe "capteur" gérant les données affichées par un des capteurs reçu
 * une classe "localization" permettant le gérer le lieu où sont captées les données
 * et une classe "écran" affichant l'ensemble de ces données (inspiré de l'interface "__Alone in Mars__")
+La réception des messages est faite via un broker MQTT (l'usage d'internet est donc requis !)
 
 Le code pour PC (avec usage de la webcam) : __code processing PC__
 

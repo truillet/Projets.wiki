@@ -17,11 +17,70 @@ Pour cette présentation, nous utiliserons le brocker du site [shiftr.io](https:
 ### arduino
 Le code arduino se décompose en 3 parties :
 * l'accès au réseau wifi en DHCP
+```
+WiFi.begin(ssid, password);
+while (WiFi.status() != WL_CONNECTED) {
+   delay(500);
+   Serial.println("Connecting to WiFi..");
+}
+```
 * la connexion au bus MQTT (et la reconnexion éventuelle)
+```
+client.setServer(mqttServer, mqttPort);
+while (!client.connected()) {
+    reconnect();
+}
+client.publish("Arvieux_WS/home/test", "Hello from Arvieux Weather_Station");
+
+...
+
+
+void reconnect() {
+  Serial.println("Connecting to MQTT..."); 
+  if (client.connect("Arvieux_WS", mqttUser, mqttPassword )) { 
+    Serial.println("connected");   
+  }
+  else { 
+   Serial.print("failed with state ");
+   Serial.print(client.state());
+   delay(2000);
+  }
+}
+```
+
 * l'émission de données sur le bus MQTT
+```
+void loop() {
+  client.loop();
+  while (!client.connected()) {
+    reconnect();
+  }
+  // Read data and store it to variables hum and temp
+  hum = dht.readHumidity();
+  if (!isnan(hum)) {
+    Serial.print("Humidity=");  
+    Serial.println(hum);
+    dtostrf(hum,5,2,screen);
+    client.publish("/home/office/humidity", screen);
+  }
+  temp= dht.readTemperature();
+  if (!isnan(temp)) {
+    Serial.print("Temperature=");  
+    Serial.println(temp);
+    dtostrf(temp,5,2,screen);  
+    client.publish("/home/office/temperature", screen);
+  }
+  
+  delay(60000); // 1 mn
+}
+```
+Le code complet est disponible ici : 
 
 ### processing
 Le code processing s'appuie sur plusieurs classes écrites pour le proje
 * une classe "capteur" gérant les données affichées par un des capteurs
 * une classe "localization" permettant le gérer le lieu où sont captées les données
 * et une classe "écran" affichant l'ensemble de ces données (inspiré de l'interface "__Alone in Mars__")
+
+Le code pour PC (avec usage de la webcam) : 
+Le code pour android : 

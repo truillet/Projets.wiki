@@ -17,7 +17,7 @@ Pour cette présentation, nous utiliserons le brocker du site [shiftr.io](https:
 ### arduino
 Le code arduino se décompose en 3 parties :
 * l'accès au réseau wifi en DHCP
-```
+```C++
 WiFi.begin(ssid, password);
 while (WiFi.status() != WL_CONNECTED) {
    delay(500);
@@ -25,7 +25,7 @@ while (WiFi.status() != WL_CONNECTED) {
 }
 ```
 * la connexion au bus MQTT (et la reconnexion éventuelle)
-```
+```C++
 client.setServer(mqttServer, mqttPort);
 while (!client.connected()) {
     reconnect();
@@ -49,7 +49,7 @@ void reconnect() {
 ```
 
 * l'émission de données sur le bus MQTT
-```
+```C++
 void loop() {
   client.loop();
   while (!client.connected()) {
@@ -74,7 +74,7 @@ void loop() {
   delay(60000); // 1 mn
 }
 ```
-Le code complet est disponible ici : 
+Le code complet est disponible ici : __code arduino__
 
 ### processing
 Le code processing s'appuie sur plusieurs classes écrites pour le proje
@@ -82,5 +82,6 @@ Le code processing s'appuie sur plusieurs classes écrites pour le proje
 * une classe "localization" permettant le gérer le lieu où sont captées les données
 * et une classe "écran" affichant l'ensemble de ces données (inspiré de l'interface "__Alone in Mars__")
 
-Le code pour PC (avec usage de la webcam) : 
-Le code pour android : 
+Le code pour PC (avec usage de la webcam) : __code processing PC__
+
+Le code pour android : __code processing android__
